@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="only light">
+<title>ميزان فارما | برنامج إدارة الصيدلية: مخزون وصلاحيات ودفعات وكاشير وحسابات</title>
+<meta name="description" content="ميزان فارما: برنامج سحابي لإدارة الصيدلية. أصناف دوائية بالمادة الفعالة والتركيز، استلام الدفعات وتقرير تواريخ الصلاحية، سجل الصرف، كاشير وفواتير، موردين وعملاء، خزينة وقيود وتقارير. جرّب مجانًا.">
+<!-- تم ضبط رابط الموقع النهائي -->
+<link rel="canonical" href="https://adelsamir1942-debug.github.io/mizan-pharma-page/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="ميزان فارما | برنامج إدارة الصيدلية">
+<meta property="og:description" content="برنامج سحابي للصيدليات: الأدوية والدفعات وتواريخ الصلاحية والكاشير والحسابات.">
+<meta property="og:url" content="https://adelsamir1942-debug.github.io/mizan-pharma-page/">
+<meta property="og:image" content="https://adelsamir1942-debug.github.io/mzan-page/logo.png">
+<meta name="twitter:card" content="summary">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: only light;
+  --green-1: #16294f;
+  --green-2: #0f1d3a;
+  --green-3: #091226;
+  --ink: #152238;
+  --ink-2: #55617a;
+  --gold: #d4af37;
+  --gold-2: #e6c65c;
+  --gold-dark: #c9a227;
+  --cream: #f6f3ea;
+  --hairline: #e6e1d3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #f6f3ea; }
+body {
+  font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  background: #f6f3ea;
+  color: var(--ink);
+  line-height: 1.8;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 20px 64px; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(165deg, var(--green-1) 0%, var(--green-2) 55%, var(--green-3) 100%);
+  border: 1px solid #233c6b;
+  border-radius: 24px;
+  padding: 40px 24px 36px;
+  text-align: center;
+  color: #e6c65c;
+}
+.hero img.logo {
+  width: 124px; height: 124px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  object-fit: cover;
+}
+.hero h1 {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--gold-2);
+  margin-top: 14px;
+}
+.hero .tag { font-size: 16px; color: #cdd8ee; }
+.hero .price {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 20px;
+  border: 1.5px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold-2);
+  font-weight: 700;
+  font-size: 15px;
+}
+.hero .intro {
+  font-size: 15px;
+  color: #dbe3f2;
+  max-width: 480px;
+  margin: 18px auto 0;
+}
+.btn-gold {
+  display: inline-block;
+  margin-top: 22px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.6;
+  background: #d4af37 !important;
+  background-image: none !important;
+  color: #101f3c !important;
+  -webkit-text-fill-color: #101f3c !important;
+  forced-color-adjust: none;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 14px 28px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,.3);
+}
+.btn-gold:hover { filter: brightness(1.06); }
+
+/* Sections */
+section { margin-top: 44px; }
+h2 {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--gold);
+  display: inline-block;
+}
+.shot, .videos video {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  display: block;
+  background: #000;
+}
+.shot { background: #fff; }
+.caption { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+.videos { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .videos { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+/* Features */
+.features { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .features { grid-template-columns: 1fr 1fr; } }
+.feature {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-right: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.feature h3 { font-size: 16px; font-weight: 700; color: var(--ink); }
+.feature p { font-size: 14px; color: var(--ink-2); margin-top: 2px; }
+.soon {
+  margin-top: 16px;
+  background: #ffffff;
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #16294f;
+}
+.soon strong { color: #0f1d3a; }
+
+/* Facts */
+.facts { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .facts { grid-template-columns: 1fr 1fr; } }
+.fact {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+}
+.fact .k { color: var(--ink-2); }
+.fact .v { font-weight: 700; color: var(--green-1); text-align: left; }
+
+/* Steps */
+.steps { counter-reset: step; display: grid; gap: 12px; }
+.step {
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-block;
+  width: 26px; height: 26px;
+  line-height: 26px;
+  text-align: center;
+  background: var(--green-2);
+  color: var(--gold-2);
+  border-radius: 50%;
+  font-weight: 700;
+  margin-left: 10px;
+}
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; align-items: center; }
+.btn-green {
+  background: var(--green-2);
+  color: var(--gold-2);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+}
+.btn-hero-gold {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.6;
+  background: transparent;
+  color: var(--gold-2);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1.5px solid var(--gold);
+}
+.btn-hero-gold:hover { filter: brightness(1.1); }
+.btn-outline {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.6;
+  background: #fff;
+  color: var(--green-1);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1.5px solid var(--green-1);
+}
+.phone-line { font-size: 15px; margin-top: 14px; }
+.phone-line bdi { font-weight: 800; color: var(--green-1); }
+
+/* Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.trial-box { margin-top: 14px; }
+.trial-form { display: none; margin-top: 14px; background: #ffffff; border: 1px solid var(--hairline); border-radius: 14px; padding: 18px; text-align: right; }
+.trial-form.open { display: block; }
+.trial-form label { display: block; font-weight: 700; margin: 10px 0 4px; font-size: 15px; }
+.trial-form input, .trial-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 10px; font-family: inherit; font-size: 16px; background: var(--cream); color: var(--ink); }
+.trial-form textarea { min-height: 70px; resize: vertical; }
+.trial-err { color: #b3261e; font-size: 14px; min-height: 20px; margin-top: 8px; }
+.trial-note { font-size: 14px; color: var(--ink-2); margin-top: 8px; }
+.trial-form .check-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 14px; font-weight: 600; cursor: pointer; line-height: 1.6; }
+.trial-form .check-row input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; margin-top: 6px; accent-color: #0f1d3a; cursor: pointer; }
+.check-row a { color: #0d1b3e; text-decoration: underline; }
+.req { color: #b3261e; }
+.terms { display: grid; gap: 12px; }
+.term { background: #fff; border: 1px solid var(--hairline); border-radius: 12px; padding: 14px; font-size: 15px; line-height: 1.8; }
+
+.wa-help { text-align: center; margin: 10px 0 0; font-size: 14px; }
+.wa-help a { color: var(--ink-2); text-decoration: underline; }
+.wa-fb { margin-top: 10px; padding: 12px; border: 1px solid #d4af37; border-radius: 10px; background: #fffdf6; }
+.wa-fb p { margin: 0 0 8px; font-size: 14px; color: var(--ink-2); }
+.wa-fb a { display: block; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; text-decoration: none; margin: 8px 0 0; font-size: 15px; }
+.wa-fb a.p1 { background: #0d1b3e; color: #fff; }
+.wa-fb a.p2 { background: #d4af37; color: #101f3c; }
+.wa-fb a.p3 { background: #fff; color: #0d1b3e; border: 1px solid #0d1b3e; }
+.login-line { margin-top: 12px; text-align: center; font-size: 13px; }
+.login-line a { color: var(--gold-2); }
+
+#open-browser-hint{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#0b2d3f;color:#fff;font-size:13px;text-align:center}
+#open-browser-hint[hidden]{display:none}
+#open-browser-hint a{display:inline-block;background:#d4af37;color:#0b2d3f;font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px;white-space:nowrap}
+#open-browser-hint a.ob-alt{background:#fff;color:#0b2d3f}
+#open-browser-hint .ob-text{flex:1 1 100%;font-size:13px;line-height:1.7}
+#open-browser-hint #open-browser-copy{background:#d4af37;color:#0b2d3f;font-weight:700;font-size:13px;padding:8px 14px;border-radius:8px;cursor:pointer}
+#open-browser-hint button{background:transparent;border:0;color:#fff;font-size:22px;line-height:1;padding:2px 6px;cursor:pointer;font-family:inherit}
+
+.partner-band{margin:22px 0;padding:22px 18px;border-radius:18px;text-align:center;background:linear-gradient(165deg,#16294f,#0f1d3a);border:1.5px solid var(--gold);color:#fff}
+.partner-band .pb-k{display:table;margin:0 auto 10px;font-size:12px;font-weight:700;color:#16294f;background:var(--gold-2);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.partner-band h2{margin:0 0 8px;font-size:22px;color:var(--gold-2);border:0;padding:0}
+.partner-band p{margin:0 0 14px;font-size:15px;line-height:1.8;color:#e8ebf3}
+.partner-band a.pb-btn{display:block;padding:14px;border-radius:12px;font-weight:800;font-size:16px;text-decoration:none;color:#16294f;background:linear-gradient(180deg,#e6c65c,#d4af37)}
+.part1{margin:0}.part1 video{width:100%;display:block;border-radius:12px;background:#0f1d3a;aspect-ratio:16/9}
+</style>
+</head>
+<body>
+<div id="open-browser-hint" hidden>
+  <div class="ob-text">لو الزرار ما فتحش واتساب، انسخ الرابط وافتحه في المتصفح</div>
+  <button type="button" id="open-browser-copy">نسخ الرابط</button>
+  <button type="button" id="open-browser-close" aria-label="إغلاق">×</button>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <img class="logo" src="https://adelsamir1942-debug.github.io/mzan-page/logo.png" width="256" height="256" fetchpriority="high" alt="لوجو ميزان فارما">
+    <h1>ميزان فارما: برنامج إدارة الصيدلية</h1>
+    <div class="tag">المخزون والصلاحية والحسابات في مكان واحد. إدارة الأدوية والدفعات وتواريخ الصلاحية، الكاشير والفواتير، الموردين والعملاء، الخزينة والقيود</div>
+    <p class="intro">ميزان فارما نسخة الصيدليات من ميزان. بتسجّل كل دواء بمادته الفعالة وتركيزه وشركته، وتستلم الدفعات بتاريخ صلاحية كل دفعة، وتطلّع تقرير بالدفعات اللي قربت تنتهي. وبعدها الكاشير والفواتير والمرتجعات والحسابات في نفس البرنامج، من الموبايل أو الكمبيوتر.</p>
+    <a class="btn-gold" href="#trial" data-open-trial>اطلب النسخة التجريبية</a>
+    <p style="margin-top:14px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;"><a class="btn-outline" href="#trial" data-open-trial>دخول العملاء</a><a class="btn-hero-gold" href="https://adelsamir1942-debug.github.io/mzan-page/marketers.html">شركاء ميزان | انضم كمسوّق</a></p>
+    <div class="trial-box" id="trial">
+      <button type="button" class="btn-gold" id="trial-toggle">اطلب حسابك التجريبي مجانًا الآن</button>
+      <form class="trial-form" id="trial-form" novalidate>
+        <label for="t-name">الاسم</label>
+        <input id="t-name" name="name" type="text" autocomplete="name">
+        <label for="t-biz">اسم الصيدلية</label>
+        <input id="t-biz" name="biz" type="text" autocomplete="organization">
+        <label for="t-act">نوع النشاط (صيدلية / سلسلة / مخزن أدوية)</label>
+        <input id="t-act" name="act" type="text" placeholder="مثال: صيدلية، صيدلية بها مخزن">
+        <label for="t-phone">رقم الموبايل</label>
+        <input id="t-phone" name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="01xxxxxxxxx">
+        <label for="t-city">المدينة</label>
+        <input id="t-city" name="city" type="text" autocomplete="address-level2">
+        <label for="t-branches">عدد الفروع</label>
+        <input id="t-branches" name="branches" type="number" min="1" inputmode="numeric" dir="ltr">
+        <label for="t-devices">عدد الأجهزة المطلوب تشغيلها</label>
+        <input id="t-devices" name="devices" type="number" min="1" inputmode="numeric" dir="ltr">
+        <label for="t-ref">كود الشريك (اختياري)</label>
+        <input id="t-ref" name="ref" type="text" placeholder="لو معاك كود من شريك ميزان">
+        <label for="t-note">ملاحظة (اختياري)</label>
+        <textarea id="t-note" name="note"></textarea>
+        <div class="trial-err" id="trial-err"></div>
+        <label class="check-row" for="t-agree"><input type="checkbox" id="t-agree"> <span>أقر بصحة بياناتي وقبول <a href="#terms">الشروط والأحكام</a></span></label>
+        <a class="btn-gold" id="trial-send" href="https://wa.me/201002655282?text=Mizan%20trial">ابعت الطلب على واتساب</a>
+        <p class="trial-note">بعد الضغط هيتفتح واتساب بالرسالة جاهزة، اضغط إرسال ويوصلنا طلبك. مفيش بيانات بتتسجل على الموقع.</p>
+        <p class="wa-help" id="trial-help-row"><a href="#" id="trial-help">الزرار مفتحش واتساب؟</a></p>
+        <div class="wa-fb" id="trial-fb" hidden>
+          <p>الطلب جاهز. اضغط الزرار الأخضر لفتح واتساب بالرسالة:</p>
+          <a class="p1" id="trial-fb-wa" href="#">افتح واتساب بالرسالة</a>
+          <a class="p2" id="trial-fb-wabiz" href="#" hidden>لو ما فتحش (أندرويد): طريقة تانية</a>
+          <a class="p2" id="trial-fb-plain" href="#" hidden>لو ما فتحش (أندرويد): طريقة تالتة</a>
+          <a class="p3" id="trial-fb-call" href="tel:+201002655282">اتصل بنا</a>
+          <a class="p3" id="trial-fb-chrome" href="#">افتح الصفحة في المتصفح وأكمل الطلب</a>
+          <a class="p3" id="trial-fb-copy" href="#">انسخ الرسالة</a>
+        </div>
+      </form>
+      <p class="login-line"><a href="https://adelsamir699-maker.github.io/mizan-pharma-site/" target="_blank" rel="noopener">عندي حساب</a></p>
+    </div>
+  </div>
+
+  <section class="partner-band" id="partners" aria-label="شركاء ميزان">
+    <span class="pb-k">برنامج الشركاء</span>
+    <h2>انضم لشركاء ميزان</h2>
+    <p>سوّق ميزان واكسب عمولة 20% شهرية عن كل مشترك بكودك. التسجيل مجاني.</p>
+    <a class="pb-btn" href="https://adelsamir1942-debug.github.io/mzan-page/marketers.html">اعرف أكتر وسجّل كشريك</a>
+  </section>
+
+  <section class="partner-band" id="youtube" aria-label="شرح ميزان فارما على يوتيوب">
+    <h2>شرح ميزان فارما على يوتيوب</h2>
+    <p>شرح البرنامج للصيدليات جزء جزء على قناة «برنامج ميزان للمحاسبة والكاشير». الأجزاء بتتضاف قريب.</p>
+    <a class="pb-btn" href="https://www.youtube.com/channel/UCWcZs66Pc_5Lyx4EhnuGJVA" target="_blank" rel="noopener">افتح القناة</a>
+  </section>
+  <!-- DRAFT: replace the button above with the pharma playlist link and embed the videos here after Adel approves them -->
+
+  <section id="features">
+    <h2>مميزات ميزان فارما</h2>
+    <div class="features">
+      <div class="feature"><h3>أصناف دوائية بتفاصيلها</h3><p>سجّل لكل دواء المادة الفعالة والتركيز وشكل الجرعة والشركة المصنعة ورقم التسجيل وشروط التخزين وعدد الشرائط في العلبة.</p></div>
+      <div class="feature"><h3>الدفعات وتواريخ الصلاحية</h3><p>استلم كل دفعة برقمها وتاريخ انتهائها وكميتها وسعر الشراء، واعرف الرصيد بتاع كل دفعة.</p></div>
+      <div class="feature"><h3>تقرير الصلاحية</h3><p>شوف الدفعات اللي هتنتهي خلال 30 يوم والدفعات المنتهية فعلًا، مع الأيام المتبقية وقيمة الرصيد.</p></div>
+      <div class="feature"><h3>كاشير وفواتير بيع</h3><p>بحث بالاسم أو الباركود، البيع بالشريط أو العلبة، خصم، وطرق دفع متعددة، وطباعة الفاتورة.</p></div>
+      <div class="feature"><h3>سجل الصرف والملصقات</h3><p>كل عملية صرف مسجّلة بتاريخها وكميتها، وتقدر تطبع ملصق للدواء.</p></div>
+      <div class="feature"><h3>نواقص الأصناف</h3><p>حد طلب لكل صنف، والبرنامج ينبهك لما الرصيد يوصل له.</p></div>
+      <div class="feature"><h3>الموردين والمشتريات والمرتجعات</h3><p>فواتير الشراء ومرتجعات البيع والشراء وكشف حساب كل مورد وعميل.</p></div>
+      <div class="feature"><h3>جرد بالباركود</h3><p>جرد المخزون بالباركود، وتوليد وطباعة باركود للأصناف.</p></div>
+      <div class="feature"><h3>الخزينة والحسابات</h3><p>خزينة ومحافظ وبنوك، قيود يومية، دفتر أستاذ، قائمة مركز مالي وضريبة قيمة مضافة.</p></div>
+      <div class="feature"><h3>مستخدمين وصلاحيات وأكثر من جهاز</h3><p>اعمل حسابات للصيادلة والكاشير بصلاحيات مختلفة، واشتغل من أكتر من جهاز بترقيم فواتير آمن لكل جهاز.</p></div>
+    </div>
+    <div class="soon"><strong>ملحوظة:</strong> ميزان فارما مش بيتعامل مع التأمين الطبي ولا الروشتات حاليًا.</div>
+  </section>
+
+  <section id="start">
+    <h2>تبدأ إزاي</h2>
+    <div class="steps">
+      <div class="step">ابعتلنا رسالة على واتساب إنك عايز تجرب ميزان.</div>
+      <div class="step">جرّب النسخة التجريبية المجانية بنفسك.</div>
+      <div class="step">تابع الصفحة عشان يوصلك كل جديد.</div>
+    </div>
+    <p class="phone-line">ابعت رسالة دلوقتي على واتساب على الرقم <bdi>01002655282</bdi> واطلب النسخة التجريبية المجانية.</p>
+    <div class="cta-row">
+      <a class="btn-green" href="#trial" data-open-trial>اطلب النسخة التجريبية</a>
+      <a class="btn-outline" href="#trial" data-open-trial>دخول العملاء</a>
+    </div>
+  </section>
+
+
+  <section class="partner-band" aria-label="شركاء ميزان 2">
+    <span class="pb-k">برنامج الشركاء</span>
+    <h2>انضم لشركاء ميزان</h2>
+    <p>سوّق ميزان واكسب عمولة 20% شهرية عن كل مشترك بكودك. التسجيل مجاني.</p>
+    <a class="pb-btn" href="https://adelsamir1942-debug.github.io/mzan-page/marketers.html">اعرف أكتر وسجّل كشريك</a>
+  </section>
+
+  <section id="faq">
+    <h2>أسئلة شائعة عن ميزان فارما</h2>
+    <div class="features">
+      <div class="feature"><h3>إزاي أجرب ميزان فارما؟</h3><p>في نسخة تجريبية مجانية تطلبها من الفورم أو على واتساب 01002655282.</p></div>
+      <div class="feature"><h3>هل بيتابع تواريخ الصلاحية؟</h3><p>أيوه. بتستلم كل دفعة بتاريخ انتهائها، ومن تقرير الصلاحية تشوف الدفعات القريبة من الانتهاء والمنتهية.</p></div>
+      <div class="feature"><h3>هل ميزان فارما بيشتغل على الموبايل؟</h3><p>أيوه، برنامج سحابي يشتغل على الموبايل والكمبيوتر.</p></div>
+      <div class="feature"><h3>هل فيه حسابات وخزينة؟</h3><p>أيوه، الخزينة والمحافظ والبنوك والقيود اليومية والتقارير المالية وضريبة القيمة المضافة.</p></div>
+      <div class="feature"><h3>هل أقدر أشتغل بأكتر من جهاز؟</h3><p>أيوه، ومعاه حسابات مستخدمين بصلاحيات، وكل جهاز له نطاق أرقام فواتير خاص.</p></div>
+      <div class="feature"><h3>إزاي أبدأ؟</h3><p>ابعت رسالة على واتساب 01002655282 واطلب النسخة التجريبية.</p></div>
+    </div>
+  </section>
+
+  <section id="social">
+    <h2>تابعنا</h2>
+    <div class="cta-row">
+      <a class="btn-outline" href="https://www.facebook.com/share/1JmzXJTFwf/">تابعنا على فيسبوك</a>
+      <a class="btn-outline" href="https://www.tiktok.com/@adel7986">تابعنا على تيك توك</a>
+      <a class="btn-outline" href="https://www.youtube.com/channel/UCWcZs66Pc_5Lyx4EhnuGJVA" target="_blank" rel="noopener">قناتنا على يوتيوب</a>
+    </div>
+  </section>
+
+  <section id="terms">
+    <h2>الشروط والأحكام</h2>
+    <div class="terms">
+      <div class="term">البيانات اللي بتكتبها في الفورم بتتبعت على واتساب ميزان (01002655282) عشان نكلمك ونأكد الطلب، ومش بتتسجل على الموقع.</div>
+      <div class="term">النسخة التجريبية مجانية. المميزات كما هي في 26 نوفمبر 2026 وممكن تتغير، وهنبلغك بأي تغيير قبل التفعيل.</div>
+      <div class="term">إرسال الطلب مش بيلزمك بأي دفع، والتفعيل بيتم بعد ما نكلمك على نفس الرقم.</div>
+      <div class="term">بإرسالك الطلب بتقر إن البيانات اللي كتبتها صحيحة، وإنك مسؤول عن استخدام الحساب بعد التفعيل.</div>
+    </div>
+  </section>
+
+  <footer>المميزات كما هي في ديسمبر 2026.<br><a href="https://adelsamir1942-debug.github.io/mzan-page/marketers.html" style="color: var(--green-1); font-weight: 700;">شركاء ميزان | تسويق بالعمولة</a></footer>
+
+</div>
+
+<script>
+(function(){
+  var toggle = document.getElementById('trial-toggle');
+  var form = document.getElementById('trial-form');
+  var err = document.getElementById('trial-err');
+  var BUILD = '2026-11-27-v15';
+  var DEBUG = /[?&]debug=1/.test(location.search);
+  var dbgEl = null;
+  function logDbg(t){ if(dbgEl){ dbgEl.textContent += t + '\n'; } }
+  toggle.addEventListener('click', function(){ form.classList.toggle('open'); });
+  function v(id){ return document.getElementById(id).value.trim(); }
+  function toAsciiDigits(x){
+    return String(x)
+      .replace(/[\u0660-\u0669]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 1632 + 48); })
+      .replace(/[\u06F0-\u06F9]/g, function(c){ return String.fromCharCode(c.charCodeAt(0) - 1776 + 48); });
+  }
+  function normDigits(x){ return toAsciiDigits(x).replace(/[^0-9]/g, ''); }
+  function normPhone(x){
+    var s = toAsciiDigits(x).replace(/[^0-9+]/g, '');
+    if(s.indexOf('00') === 0){ s = s.slice(2); }
+    if(s.charAt(0) === '+'){ s = s.slice(1); }
+    if(s.indexOf('20') === 0 && s.length >= 12){ s = '0' + s.slice(2); }
+    return s;
+  }
+  function phoneOk(s){
+    if(/^01[0125][0-9]{8}$/.test(s)){ return true; }
+    if(s.charAt(0) === '0'){ return false; }
+    return /^[0-9]{10,15}$/.test(s);
+  }
+  window.buildTrialWaLink = function(){
+    var name=v('t-name'), biz=v('t-biz'), act=v('t-act'), phone=v('t-phone'), city=v('t-city'), branches=v('t-branches'), devices=v('t-devices'), ref=v('t-ref'), note=v('t-note');
+    if(!name || !biz || !act || !phone || !city){ return {error:'من فضلك املأ الاسم واسم المحل ونوع النشاط (صيدلية / سلسلة / مخزن أدوية) ورقم الموبايل والمدينة.'}; }
+    if(branches && !/^[0-9]{1,4}$/.test(normDigits(branches))){ return {error:'عدد الفروع لازم يكون رقم من 1 لـ 9999.'}; }
+    if(devices && !/^[0-9]{1,4}$/.test(normDigits(devices))){ return {error:'عدد الأجهزة لازم يكون رقم من 1 لـ 9999.'}; }
+    if(!document.getElementById('t-agree').checked){ return {error:'لازم تعلّم على الإقرار بصحة البيانات وقبول الشروط والأحكام قبل الإرسال.'}; }
+    var digits = normPhone(phone);
+    if(!phoneOk(digits)){ return {error:'رقم الموبايل مش مقروء. اكتبه 11 رقم زي 01001234567، والمسافات ومفتاح الدولة مقبولين، والأرقام العربية كمان.'}; }
+    var clean = function(x){ return String(x).replace(/[\r\n]+/g,' ').replace(/-/g,' ').trim(); };
+    var parts = ['Mizan Pharma trial', clean(name), clean(biz), clean(act), digits, clean(city)];
+    if(ref){ parts.push(clean(ref)); }
+    return {url:'https://wa.me/201002655282?text='+encodeURIComponent(parts.join('-')), text:parts.join('-')};
+  };
+  document.querySelectorAll('[data-open-trial]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      form.classList.add('open');
+      document.getElementById('trial').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  var sendLink = document.getElementById('trial-send');
+  var helpRow = document.getElementById('trial-help-row');
+  var helpLink = document.getElementById('trial-help');
+  var fbBox = document.getElementById('trial-fb');
+  var fbWa = document.getElementById('trial-fb-wa');
+  var fbWabiz = document.getElementById('trial-fb-wabiz');
+  var fbPlain = document.getElementById('trial-fb-plain');
+  var fbChrome = document.getElementById('trial-fb-chrome');
+  var fbCopy = document.getElementById('trial-fb-copy');
+  var hint = document.getElementById('open-browser-hint');
+  var hintLink = document.getElementById('open-browser-link');
+  var hintAny = document.getElementById('open-browser-any');
+  var FIELD_IDS = ['t-name','t-biz','t-act','t-phone','t-city','t-branches','t-devices','t-ref','t-note'];
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isInApp = /; wv\)/.test(ua) ||
+    (isAndroid && /Version\/[\d.]+/.test(ua) && /Chrome\/[\d.]+/.test(ua)) ||
+    /TikTok|musical_ly|BytedanceWebview|trill|Aweme|Instagram|FBAN|FBAV|FB_IAB|Line|Snapchat/i.test(ua);
+  if(DEBUG){
+    dbgEl = document.createElement('div');
+    dbgEl.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#000;color:#0f0;font:12px/1.45 monospace;padding:8px;direction:ltr;text-align:left;max-height:45vh;overflow:auto;white-space:pre-wrap';
+    document.body.appendChild(dbgEl);
+    logDbg('build: ' + BUILD + '  page: ' + location.href);
+    logDbg('UA: ' + ua + ' | inApp=' + isInApp);
+  }
+
+  // saved state lets "open in browser" continue the same form instead of losing data
+  function stateUrl(){
+    var data = {};
+    FIELD_IDS.forEach(function(id){ data[id] = document.getElementById(id).value; });
+    data['t-agree'] = document.getElementById('t-agree').checked;
+    var packed;
+    try { packed = btoa(encodeURIComponent(JSON.stringify(data))); }
+    catch(e){ packed = ''; }
+    return location.origin + location.pathname + '#trial&d=' + packed;
+  }
+  function restoreState(){
+    var h = location.hash || '';
+    if(h.indexOf('#trial&d=') !== 0){ return; }
+    try {
+      var data = JSON.parse(decodeURIComponent(atob(h.slice(9))));
+      Object.keys(data).forEach(function(id){
+        var el = document.getElementById(id);
+        if(!el){ return; }
+        if(el.type === 'checkbox'){ el.checked = !!data[id]; }
+        else { el.value = data[id] || ''; }
+      });
+      form.classList.add('open');
+      touched = true;
+    } catch(e){ logDbg('restore failed: ' + e); }
+  }
+
+  function waQ(url){ var k = url.indexOf('?text='); return k < 0 ? '' : url.slice(k + 6); }
+  // v9: go straight at the WhatsApp app via its own custom scheme on mobile.
+  // wa.me stays as the safety net if the OS/WebView refuses the scheme.
+  function directWaLink(r){
+    var q = waQ(r.url);
+    if(isAndroid || isIOS){ return 'whatsapp://send?phone=201002655282&text=' + q; }
+    return r.url;
+  }
+  var touched = false;
+  function refreshWaLink(){
+    var r = window.buildTrialWaLink();
+    var next = r.error ? '' : directWaLink(r);
+    if(next && sendLink.getAttribute('href') !== next){ sendLink.setAttribute('href', next); }
+    var ok = !!next;
+    sendLink.style.opacity = ok ? '1' : '0.6';
+    sendLink.style.pointerEvents = ok ? '' : 'none';
+    sendLink.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    err.textContent = (touched && r.error) ? r.error : '';
+    if(isInApp && ok){ showFallback(); }
+  }
+  function showFallback(){
+    var r = window.buildTrialWaLink();
+    if(r.error){ return; }
+    var q = waQ(r.url);
+    // Static links, fully built before any tap. No wa.me / api.whatsapp.com here:
+    // TikTok refuses those.
+    fbWa.setAttribute('href', 'whatsapp://send?phone=201002655282&text=' + q);
+    fbWabiz.setAttribute('href', 'intent://send?phone=201002655282&text=' + q + '#Intent;scheme=whatsapp;end');
+    fbPlain.setAttribute('href', 'intent://wa.me/201002655282?text=' + q + '#Intent;scheme=https;package=com.whatsapp;end');
+    fbWabiz.hidden = !isAndroid;
+    fbPlain.hidden = !isAndroid;
+    fbChrome.setAttribute('href', stateUrl());
+    fbBox.hidden = false;
+    helpRow.hidden = false;
+  }
+
+  // Fix v8: native click on the Android intent / iOS whatsapp deep link.
+  // If the OS never leaves the page, fall back to the universal wa.me link so
+  // the user still reaches WhatsApp instead of a dead tap.
+  sendLink.addEventListener('click', function(e){
+    var r = window.buildTrialWaLink();
+    if(r.error){ e.preventDefault(); touched = true; err.textContent = r.error; return; }
+    if(DEBUG){ logDbg('native click -> ' + sendLink.getAttribute('href')); }
+    if((isAndroid || isIOS) && !isInApp){
+      setTimeout(function(){
+        if(document.visibilityState !== 'visible'){ return; }
+        location.href = r.url;
+      }, 1200);
+    }
+  });
+  helpLink.addEventListener('click', function(e){ e.preventDefault(); showFallback(); });
+  fbCopy.addEventListener('click', function(e){
+    e.preventDefault();
+    var r = window.buildTrialWaLink();
+    if(r.error){ return; }
+    var txt = r.text;
+    var done = function(){ fbCopy.textContent = 'تم النسخ ✓'; setTimeout(function(){ fbCopy.textContent = 'انسخ الرسالة'; }, 2500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  });
+  function fallbackCopy(txt, done){
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  function copyText(txt, done){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  form.addEventListener('input', function(e){ touched = true; if(e.target && e.target.style){ e.target.style.borderColor=''; } refreshWaLink(); });
+  form.addEventListener('change', function(){ touched = true; refreshWaLink(); });
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  restoreState();
+  refreshWaLink();
+
+  // A quiet bar in in-app browsers: no auto-navigation, no tap hijacking.
+  // It only offers to reopen the page with the form data already filled in.
+  if(isInApp && hint){
+    hint.hidden = false;
+    showFallback();
+    document.getElementById('open-browser-close').addEventListener('click', function(){
+      hint.hidden = true;
+    });
+    var cp = document.getElementById('open-browser-copy');
+    if(cp){
+      cp.addEventListener('click', function(e){
+        e.preventDefault();
+        copyText(location.origin + location.pathname, function(){
+          cp.textContent = 'تم النسخ ✓';
+          setTimeout(function(){ cp.textContent = 'نسخ الرابط'; }, 2000);
+        });
+      });
+    }
+  }
+
+})();
+</script>
+</body>
+</html>
